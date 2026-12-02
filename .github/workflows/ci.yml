@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build and test catalog-service (unit + Testcontainers integration)
+        run: mvn -B -ntp -pl catalog-service -am verify
+
+      - name: Build and test spark-jobs
+        run: mvn -B -ntp -pl spark-jobs -am verify
+
+      - name: Verify catalog-service Docker image builds
+        run: docker build -t datamesh/catalog-service:ci ./catalog-service
+
+      - name: Upload surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: |
+            catalog-service/target/surefire-reports
+            spark-jobs/target/surefire-reports
+          retention-days: 7
