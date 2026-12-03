@@ -17,7 +17,7 @@ configurable data-quality gates on publishing.
 - [Spark batch pipeline](#spark-batch-pipeline)
 - [Testing](#testing)
 - [CI/CD](#cicd)
-- [Known limitations in this environment](#known-limitations-in-this-environment)
+- [Known limitations in this environment](#known-limitations-in-this-environment).
 
 ## Architecture
 
